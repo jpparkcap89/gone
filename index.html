@@ -409,6 +409,20 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:40px 0 60px
   .ux,.ux *,.ux *::before,.ux *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   html{scroll-behavior:auto}
 }
+/* 활용 사례 부 메뉴 (마우스 오버) */
+.navdd{position:relative;display:inline-flex}
+.nav nav .navdd-t::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55;transition:transform .2s}
+.navdd-m{position:absolute;top:100%;left:50%;z-index:60;min-width:188px;padding-top:10px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .18s,transform .18s,visibility .18s}
+.navdd-m::before{content:"";position:absolute;inset:10px 0 0;border-radius:18px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--hairline),0 18px 40px -16px rgba(36,50,74,.35);z-index:-1}
+.nav nav .navdd-m a{display:flex;align-items:center;gap:10px;margin:0 6px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600;flex:none;text-align:left;background:none;box-shadow:none;color:var(--ink)}
+.nav nav .navdd-m a:first-child{margin-top:6px}.nav nav .navdd-m a:last-child{margin-bottom:6px}
+.nav nav .navdd-m a:hover,.nav nav .navdd-m a:focus-visible{background:rgba(59,99,246,.09);color:var(--primary)}
+.navdd-m b{font-weight:400;font-size:15px}
+@media (hover:hover) and (min-width:521px){
+  .navdd:hover .navdd-m,.navdd:focus-within .navdd-m{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .navdd:hover .navdd-t::after,.navdd:focus-within .navdd-t::after{transform:rotate(225deg);margin-bottom:-1px}
+}
+@media (max-width:520px){.navdd{flex:1}.navdd .navdd-t{width:100%}.nav nav .navdd-t::after{display:none}.navdd-m{display:none}}
 </style>
 </head>
 <body>
@@ -421,7 +435,7 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:40px 0 60px
       <a href="#start" class="on" role="tab" data-tab="start" aria-selected="true" data-edit="nav.start">처음이라면</a>
       <a href="#library" role="tab" data-tab="library" aria-selected="false" data-edit="nav.library">자료실</a>
       <a href="#faq" role="tab" data-tab="faq" aria-selected="false" data-edit="nav.faq">자주 묻는 질문</a>
-      <a href="cases/" data-edit="nav.cases" data-def="활용 사례">활용 사례</a>
+      <span class="navdd"><a href="cases/" class="navdd-t" aria-haspopup="true" data-edit="nav.cases" data-def="활용 사례">활용 사례</a><span class="navdd-m" role="menu" aria-label="활용 사례 메뉴"><a role="menuitem" href="cases/#examples"><b aria-hidden="true">💡</b>상황별 예시</a><a role="menuitem" href="cases/#school"><b aria-hidden="true">🏫</b>운영 사례</a><a role="menuitem" href="cases/#share"><b aria-hidden="true">💬</b>사례 나눔</a><a role="menuitem" href="cases/#check"><b aria-hidden="true">✅</b>정착 체크</a></span></span>
       <a href="#admin" role="tab" data-tab="admin" aria-selected="false" class="adm-only">🛠 관리</a>
     </nav>
     <span class="lamp" id="onAirLamp" aria-live="polite"><i aria-hidden="true"></i><span id="onAirText">STANDBY</span></span>

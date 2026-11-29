@@ -61,3 +61,16 @@ var API_URL = 'https://script.google.com/macros/s/…/exec';
 ## 라이선스 표기
 
 Lucian UX/UI Prompt 요소 #039, #044, #070 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
+
+---
+
+# 활용 사례 페이지 (`/cases/`)
+
+Brity 메신저 활용 사례를 상황별 예시로 보여 주고, 선생님들이 사례를 등록·검색·공감하는 페이지입니다.
+
+- 주소: https://gone.cap89.com/cases/
+- 프론트엔드: `cases/index.html` (cap89 스타일 + Lucian UX/UI #039 알약 탭, #022 공감 하트, #014 체크리스트, #070 토스트)
+- 백엔드: `apps-script/cases/Code.gs` → Apps Script 프로젝트 ‘Brity 활용 사례 API’ (웹 앱, 실행: 나 / 액세스: 모든 사용자)
+- DB: 구글 시트 ‘Brity 활용 사례 DB’의 `cases` 시트 — https://docs.google.com/spreadsheets/d/1bjWr4cUy08yFw7UXYi1NVcmyTRSazDvr0zC7pbu3NII
+- 부적절한 사례는 시트에서 `visible` 칸을 FALSE로 바꾸면 사이트에서 숨겨집니다. 예시 사례(ex1~ex3)도 같은 방법으로 숨기세요.
+- Code.gs를 고친 뒤에는 배포 관리 → 기존 배포 편집 → 새 버전으로 다시 배포해야 반영됩니다.

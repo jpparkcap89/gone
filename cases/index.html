@@ -928,5 +928,72 @@ function load() {
 
 load();
 </script>
+<!-- 메뉴별 섹션을 모달로 하나씩 보여 주기 -->
+<style>
+.msec{display:none}
+.msec.open{display:block;position:fixed;inset:5vh 0 auto;margin:0 auto;width:min(1120px,94vw);max-height:90vh;overflow:auto;overscroll-behavior:contain;z-index:70;padding:30px 0 26px;border-radius:28px;background:rgba(248,251,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 1px rgba(255,255,255,.7),0 30px 80px -20px rgba(36,50,74,.45)}
+.msec-bd{position:fixed;inset:0;z-index:60;background:rgba(36,50,74,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+.msec-bd.on{opacity:1;pointer-events:auto}
+.msec-x{position:sticky;top:0;float:right;margin:-14px 16px 0 0;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(36,50,74,.12),0 6px 16px -6px rgba(36,50,74,.35);font-size:18px;cursor:pointer;color:#24324a}
+.msec-x:hover{background:#eef3ff}
+.msec-x:focus-visible{outline:2px solid #3b63f6;outline-offset:2px}
+body.msec-lock{overflow:hidden}
+header nav a.on{color:#3b63f6}
+@media (max-width:720px){.msec.open{inset:2vh 0 auto;width:96vw;max-height:96vh;border-radius:22px}}
+@media print{.msec{display:block!important;position:static!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;background:none!important}.msec-bd,.msec-x{display:none!important}}
+</style>
+<script>
+(function () {
+  var IDS = ['examples', 'school', 'share', 'check'];
+  var bd = document.createElement('div'); bd.className = 'msec-bd'; document.body.appendChild(bd);
+  var cur = null, lastFocus = null;
+  IDS.forEach(function (id) {
+    var s = document.getElementById(id); if (!s) return;
+    s.classList.add('msec'); s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true');
+    var h = s.querySelector('h2'); if (h) { h.id = h.id || ('t-' + id); s.setAttribute('aria-labelledby', h.id); }
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'msec-x'; x.setAttribute('aria-label', '닫기'); x.textContent = '✕';
+    x.addEventListener('click', function () { closeSec(); });
+    s.insertBefore(x, s.firstChild);
+    s.scrollIntoView = function () { openSec(id); };
+  });
+  function markNav(id) {
+    Array.prototype.forEach.call(document.querySelectorAll('header nav a'), function (a) {
+      var on = a.getAttribute('href') === '#' + id; a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  function openSec(id) {
+    var s = document.getElementById(id); if (!s) return;
+    if (cur && cur !== s) cur.classList.remove('open');
+    if (!cur) lastFocus = document.activeElement;
+    cur = s; s.classList.add('open'); s.scrollTop = 0;
+    bd.classList.add('on'); document.body.classList.add('msec-lock'); markNav(id);
+    if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    var x = s.querySelector('.msec-x'); if (x) x.focus({ preventScroll: true });
+    requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); }); /* 숨겨져 있던 알약 탭 위치 다시 맞춤 */
+  }
+  function closeSec() {
+    if (!cur) return;
+    cur.classList.remove('open'); cur = null;
+    bd.classList.remove('on'); document.body.classList.remove('msec-lock'); markNav('');
+    history.replaceState(null, '', location.pathname + location.search);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  window.openSec = openSec; window.closeSec = closeSec;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (IDS.indexOf(id) >= 0) { e.preventDefault(); openSec(id); }
+    else if (id === 'top' && cur) { closeSec(); }
+  });
+  bd.addEventListener('click', closeSec);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !cur) return;
+    var m = document.querySelector('.modal'); if (m && getComputedStyle(m).display !== 'none') return; /* 사례 등록 창이 열려 있으면 그 창이 먼저 닫힘 */
+    closeSec();
+  });
+  var h = location.hash.slice(1); if (IDS.indexOf(h) >= 0) openSec(h);
+})();
+</script>
 </body>
 </html>

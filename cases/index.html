@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brity 메신저 활용 사례 · 함께 만드는 학교 소통</title>
+<meta name="description" content="학교 현장의 Brity 메신저 활용 사례를 상황별 예시로 배우고, 우리 학교 사례를 함께 나누는 공간">
+<meta property="og:title" content="Brity 메신저 활용 사례">
+<meta property="og:description" content="상황별 적용 예시와 선생님들이 나눈 실제 활용 사례를 한곳에서.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* ===== cap89 style tokens ===== */
+:root{
+  --ink:#24324a; --muted:#667085; --primary:#3b63f6; --primary-hover:#254ed8;
+  --sky:#38bdf8; --accent:#ffcf70; --secondary:#7fd8c9; --pink:#ff9fb5; --white:#fff;
+  --panel:rgba(255,255,255,.72); --panel-line:rgba(255,255,255,.95); --hairline:rgba(36,50,74,.07);
+  --shadow:0 20px 60px rgba(67,89,146,.16); --shadow-sm:0 8px 24px rgba(50,68,110,.08);
+  --r-xl:34px; --r-lg:26px; --r-md:16px; --r-sm:14px; --r-pill:999px;
+  --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  /* Lucian UX/UI token mapping (cap89-style §6) */
+  --ux-page:#f8fbff; --ux-surface:#ffffff; --ux-surface-2:#f4f7ff; --ux-surface-3:#e8eefc;
+  --ux-ink:#24324a; --ux-ink-2:#667085; --ux-ink-3:#98a2b3;
+  --ux-line:rgba(36,50,74,.07); --ux-line-2:rgba(36,50,74,.15);
+  --ux-accent:#3b63f6; --ux-accent-2:#38bdf8; --ux-accent-soft:rgba(59,99,246,.12); --ux-accent-ink:#ffffff;
+  --ux-mint:#2bb39a; --ux-warn:#f59e0b; --ux-danger:#e5486b;
+  --ux-glass:rgba(255,255,255,.72); --ux-glass-line:rgba(255,255,255,.95);
+  --ux-shadow:rgba(67,89,146,.16); --ux-shadow-strong:rgba(67,89,146,.32);
+  --ux-grad:linear-gradient(100deg,#3b63f6 0%,#38bdf8 52%,#f59e0b 100%);
+  --ux-ease:cubic-bezier(.2,.8,.2,1); --ux-spring:cubic-bezier(.34,1.45,.64,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0; font-family:var(--font); color:var(--ink); font-size:16px; line-height:1.7; word-break:keep-all;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255,207,112,.45), transparent 28%),
+    radial-gradient(circle at 88% 14%, rgba(127,216,201,.45), transparent 30%),
+    radial-gradient(circle at 75% 82%, rgba(255,159,181,.28), transparent 28%),
+    linear-gradient(135deg,#f8fbff 0%,#fffdf7 45%,#f8fffc 100%);
+  background-attachment:fixed;
+}
+a{color:var(--primary)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Lucian base rules */
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{font-family:var(--font);color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:break-word}
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+
+/* blobs */
+.blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 8s ease-in-out infinite}
+.blob.a{width:280px;height:280px;background:var(--accent);top:8%;left:-80px}
+.blob.b{width:320px;height:320px;background:var(--secondary);top:30%;right:-120px;animation-duration:9s}
+.blob.c{width:260px;height:260px;background:var(--pink);bottom:-60px;left:35%;animation-duration:7s}
+@keyframes float{50%{transform:translate(10px,-18px)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* header */
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(248,251,255,.65);border-bottom:1px solid var(--hairline)}
+.nav{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.brand small{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+.mark{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#3b63f6,#8e9cff);color:#fff;font-size:20px;font-weight:800;box-shadow:0 10px 25px rgba(59,99,246,.28);flex:none}
+.nav nav{margin-left:auto;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 0 0 1px var(--hairline)}
+.nav nav a{font-size:15px;font-weight:650;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.nav nav a:hover{color:var(--primary)}
+.nav nav a.on{background:var(--primary);color:#fff;box-shadow:0 8px 18px -10px rgba(59,99,246,.7)}
+.nav nav a:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* common */
+section{padding:52px 0 28px;animation:pageIn .5s ease both}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border:1px solid rgba(59,99,246,.14);color:var(--primary);font-size:14px;font-weight:750;box-shadow:var(--shadow-sm)}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--primary);text-transform:uppercase}
+h1,h2,h3{letter-spacing:-.028em;margin:0}
+h2{font-size:24px;font-weight:750;margin:4px 0 6px}
+h3{font-size:19px;font-weight:700}
+.lead{color:var(--muted);margin:0 0 22px}
+.glass{background:var(--panel);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--panel-line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border:0;border-radius:999px;font:inherit;font-size:15px;font-weight:650;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
+.btn.p{background:var(--primary);color:#fff;box-shadow:0 12px 24px -12px rgba(59,99,246,.7)}
+.btn.p:hover{background:var(--primary-hover);transform:translateY(-2px)}
+.btn.s{background:rgba(255,255,255,.8);color:var(--primary);box-shadow:0 0 0 1px rgba(59,99,246,.18)}
+.btn.s:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:28px;align-items:center;padding-top:44px}
+.hero h1{font-size:44px;font-weight:850;line-height:1.25;margin:18px 0 14px}
+.hero h1 .g{background:linear-gradient(100deg,#3b63f6 0%,#38bdf8 52%,#f59e0b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:17px;margin:0 0 22px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px}
+.stats{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:rgba(255,255,255,.78);border:1px solid var(--hairline);border-radius:var(--r-md);padding:14px;transition:.2s}
+.stat:hover{transform:translateY(-3px)}
+.stat b{display:block;font-size:28px;font-weight:850;color:var(--primary);font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:13.5px;color:var(--muted);font-weight:600}
+.stats .note{grid-column:1/-1;font-size:13.5px;color:var(--muted);margin:0;padding:4px 2px 0}
+
+/* 상황별 예시 */
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ex{padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .2s}
+.ex:hover{transform:translateY(-3px)}
+.ex-top{display:flex;align-items:center;gap:10px}
+.ex-n{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--primary);color:#fff;font-weight:800;font-size:14px;flex:none}
+.ex-ic{font-size:28px;margin-left:auto}
+.ex .tool{display:inline-block;align-self:flex-start;font-size:12.5px;font-weight:750;padding:4px 10px;border-radius:999px;background:var(--ux-accent-soft);color:var(--primary)}
+.ex p{margin:0;font-size:15px;color:var(--ink)}
+.bubble{margin-top:auto;background:#fff;border:1px solid var(--hairline);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:14px;line-height:1.6;color:var(--ink);box-shadow:var(--shadow-sm)}
+.bubble .who{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.bubble .rx{display:flex;gap:6px;margin-top:8px}
+.bubble .rx span{font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--ux-surface-2);font-weight:650}
+
+/* 운영 원칙 */
+.rule-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rule{padding:22px}
+.rule .em{font-size:34px;line-height:1}
+.rule h3{margin:10px 0 6px}
+.rule p{margin:0;color:var(--muted);font-size:15px}
+.table-wrap{margin-top:18px;padding:8px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--hairline);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:750}
+tr:last-child td{border-bottom:0}
+td code{font-family:inherit;font-weight:700;color:var(--primary);background:var(--ux-accent-soft);padding:2px 8px;border-radius:8px}
+
+/* 사례 공유 */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;height:48px;border-radius:999px;border:1px solid rgba(59,99,246,.16);background:rgba(255,255,255,.85);padding:0 18px 0 44px;font:inherit;font-size:15px;color:var(--ink);box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s}
+.search input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(59,99,246,.12)}
+.search::before{content:"🔍";position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:16px}
+.sort{height:48px;border-radius:999px;border:1px solid rgba(59,99,246,.16);background:rgba(255,255,255,.85);padding:0 16px;font:inherit;font-size:15px;font-weight:650;color:var(--ink)}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:16px}
+.case{padding:20px 20px 14px;display:flex;flex-direction:column;gap:8px;transition:transform .45s var(--ux-spring),opacity .35s var(--ux-ease)}
+.case.in{opacity:0;transform:translateY(14px)}
+.case-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;font-weight:700}
+.chip{padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--k) 14%,transparent);color:var(--k)}
+.chip.gray{--k:#667085}
+.case h3{font-size:18px;line-height:1.4}
+.case dl{margin:0;display:grid;gap:6px}
+.case dt{font-size:12.5px;font-weight:800;color:var(--muted)}
+.case dd{margin:0;font-size:14.5px;line-height:1.65;white-space:pre-line}
+.case .more{display:none}
+.case.open .more{display:block}
+.case-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;border-top:1px solid var(--hairline)}
+.case-foot .by{font-size:13px;color:var(--muted);font-weight:600}
+.case-foot .tog{margin-left:auto;border:0;background:none;color:var(--primary);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;padding:6px 4px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{font-size:12px;color:var(--muted);font-weight:650}
+.state{grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--muted)}
+.state .em{font-size:40px;display:block;margin-bottom:6px}
+.sk{height:220px;border-radius:var(--r-lg);background:linear-gradient(100deg,rgba(255,255,255,.6) 30%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.6) 70%);background-size:300% 100%;animation:sk 1.4s linear infinite;border:1px solid var(--panel-line)}
+@keyframes sk{from{background-position:100% 0}to{background-position:0 0}}
+.demo-note{font-size:13.5px;color:#b45309;background:rgba(255,207,112,.25);border-radius:12px;padding:8px 12px;margin:0 0 12px;display:none}
+
+/* 체크리스트 + 유의점 */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.tip-list{display:grid;gap:12px}
+.tip{display:flex;gap:12px;padding:16px;background:rgba(255,255,255,.78);border:1px solid var(--hairline);border-radius:var(--r-md);transition:.2s}
+.tip:hover{transform:translateY(-2px)}
+.tip .em{font-size:24px;line-height:1.3}
+.tip b{display:block}
+.tip p{margin:2px 0 0;font-size:14.5px;color:var(--muted)}
+.effect-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.effect{padding:20px;text-align:left}
+.effect .em{font-size:32px}
+.effect h3{font-size:17px;margin:8px 0 4px}
+.effect p{margin:0;font-size:14.5px;color:var(--muted)}
+
+/* 모달 */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(36,50,74,.35);backdrop-filter:blur(4px)}
+.modal.show{display:flex}
+.sheet{width:min(640px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:var(--r-xl);box-shadow:var(--shadow);padding:26px;animation:pageIn .35s var(--ux-ease)}
+.sheet h2{margin-top:0}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-size:13.5px;font-weight:750;margin-bottom:4px}
+.form label i{font-style:normal;color:var(--ux-danger)}
+.form input,.form select,.form textarea{width:100%;border:1px solid rgba(36,50,74,.15);border-radius:14px;padding:11px 14px;font:inherit;font-size:15px;color:var(--ink);background:#fbfcff;transition:border-color .2s,box-shadow .2s}
+.form textarea{min-height:88px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(59,99,246,.12);background:#fff}
+.form .hint{font-size:12.5px;color:var(--muted);margin-top:3px}
+.form .hp{position:absolute;left:-9999px}
+.sheet-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.sheet .x{float:right;border:0;background:var(--ux-surface-2);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+
+/* footer */
+footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:13.5px}
+footer p{margin:4px 0}
+
+/* ===== Lucian #039 미끄러지는 알약 탭 (분류 필터로 사용) ===== */
+/* Lucian UX/UI Prompt #039 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#039 */
+.u039{position:relative;width:100%;height:auto}
+.u039-tabs{position:relative;display:flex;padding:5px;border-radius:999px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line);overflow-x:auto;scrollbar-width:none}
+.u039-tabs::-webkit-scrollbar{display:none}
+.u039-pill{position:absolute;left:0;top:5px;bottom:5px;width:var(--w,80px);border-radius:999px;background:var(--ux-ink);transform:translateX(var(--x,5px));box-shadow:0 8px 16px -10px var(--ux-shadow-strong);transition:transform .5s var(--ux-spring),width .5s var(--ux-spring)}
+.u039-tab{position:relative;flex:1 0 auto;height:42px;border:0;padding:0 14px;border-radius:999px;background:none;font-size:14px;font-weight:680;color:var(--ux-ink-2);white-space:nowrap;transition:color .35s var(--ux-ease)}
+.u039-tab[aria-selected="true"]{color:var(--ux-page)}
+.u039-tab:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+.u039-tab em{font-style:normal;font-size:12px;opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+
+/* ===== Lucian #022 좋아요 하트 터짐 (사례 카드의 '공감'으로, 작게) ===== */
+/* Lucian UX/UI Prompt #022 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#022 */
+.u022{position:relative;width:auto;height:auto;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px}
+.u022-btn{position:relative;width:112px;height:112px;border:0;padding:0;border-radius:50%;background:var(--ux-surface);color:var(--ux-ink-2);zoom:.38;
+  box-shadow:0 0 0 1px var(--ux-line),0 24px 40px -24px var(--ux-shadow-strong);transition:transform .45s var(--ux-spring),box-shadow .5s var(--ux-ease)}
+.u022-btn:hover{transform:scale(1.05)}
+.u022-btn:active{transform:scale(.9)}
+.u022-btn:focus-visible{outline:5px solid #FF4D6D;outline-offset:10px}
+.u022.is-on .u022-btn{box-shadow:0 0 0 1px color-mix(in srgb,#FF4D6D 30%,transparent),0 24px 44px -22px rgba(255,77,109,.65)}
+.u022-heart{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-24px 0 0 -26px}
+.u022-heart svg{width:100%;height:100%;overflow:visible}
+.u022-o{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round}
+.u022-f{transform-origin:50% 55%;transform:scale(0);transition:transform .2s var(--ux-ease)}
+.u022.is-on .u022-f{transform:scale(1)}
+.u022.is-pop .u022-heart{animation:u022-beat .7s var(--ux-ease)}
+@keyframes u022-beat{0%{transform:scale(1)}18%{transform:scale(.72)}48%{transform:scale(1.24)}70%{transform:scale(.94)}100%{transform:scale(1)}}
+.u022.is-pop .u022-f{animation:u022-fill .7s var(--ux-ease)}
+@keyframes u022-fill{0%,18%{transform:scale(0)}48%{transform:scale(1)}}
+.u022-ring{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px;border-radius:50%;border:12px solid #FF7A93;transform:scale(0);opacity:0;pointer-events:none}
+.u022.is-pop .u022-ring{animation:u022-ring .6s var(--ux-ease) .1s}
+@keyframes u022-ring{0%{transform:scale(.3);opacity:1;border-width:22px}100%{transform:scale(1);opacity:0;border-width:0}}
+.u022-dot{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;transform:rotate(var(--a))}
+.u022-dot i{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--c);opacity:0}
+.u022-dot i+i{width:6px;height:6px;margin:-3px;background:var(--c2)}
+.u022.is-pop .u022-dot i{animation:u022-fly .7s var(--ux-ease) .18s}
+.u022.is-pop .u022-dot i+i{animation-name:u022-fly2}
+@keyframes u022-fly{0%{opacity:1;transform:translate(0,-46px) scale(1)}100%{opacity:0;transform:translate(0,-84px) scale(.2)}}
+@keyframes u022-fly2{0%{opacity:1;transform:translate(9px,-40px) scale(1)}100%{opacity:0;transform:translate(16px,-74px) scale(.2)}}
+.u022-meta{margin:0;display:flex;align-items:center;gap:4px;font-size:13px;font-weight:680;color:var(--ux-ink-2)}
+.u022-roll{position:relative;display:inline-block;height:22px;overflow:hidden;font-variant-numeric:tabular-nums;color:var(--ux-ink)}
+.u022-roll span{display:block;line-height:22px;transition:transform .5s var(--ux-spring),opacity .3s var(--ux-ease)}
+.u022-roll span+span{position:absolute;left:0;top:0}
+
+/* ===== Lucian #014 할 일 체크리스트 (정착 체크리스트로) ===== */
+/* Lucian UX/UI Prompt #014 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#014 */
+.u014{position:relative;width:100%;padding:22px 22px 14px;border-radius:28px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong)}
+.u014-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.u014-head b{display:block;font-size:20px;font-weight:760;letter-spacing:-.035em}
+.u014-sub{position:relative;display:block;width:240px;max-width:100%;height:19px;margin-top:4px;overflow:hidden;white-space:nowrap;font-size:13.5px;color:var(--ux-ink-3)}
+.u014-sub span{display:block;line-height:19px;transition:transform .5s var(--ux-spring),opacity .3s var(--ux-ease)}
+.u014-sub span+span{position:absolute;left:0;top:0;transform:translateY(100%);opacity:0;color:var(--ux-mint);font-weight:650}
+.u014.is-all .u014-sub span:first-child{transform:translateY(-100%);opacity:0}
+.u014.is-all .u014-sub span+span{transform:none;opacity:1}
+.u014-ring{position:relative;width:48px;height:48px;flex:none}
+.u014-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.u014-ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.u014-ring .bg{stroke:var(--ux-surface-3)}
+.u014-ring .fg{stroke:var(--ux-accent);stroke-dasharray:125.7;stroke-dashoffset:calc(125.7 * (1 - var(--p,0)));transition:stroke-dashoffset .7s var(--ux-spring),stroke .4s var(--ux-ease)}
+.u014.is-all .u014-ring .fg{stroke:var(--ux-mint)}
+.u014-num{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;font-weight:760;font-variant-numeric:tabular-nums;transition:opacity .3s,transform .5s var(--ux-spring)}
+.u014-done{position:absolute;inset:9px;border-radius:50%;display:grid;place-items:center;background:var(--ux-mint);color:var(--ux-accent-ink);transform:scale(0);transition:transform .55s var(--ux-spring)}
+.u014-done svg{width:16px;height:16px;transform:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.u014.is-all .u014-num{opacity:0;transform:scale(.5)}
+.u014.is-all .u014-done{transform:none}
+.u014-list{margin:0;padding:0;list-style:none}
+.u014-row{position:relative;display:flex;align-items:center;gap:14px;padding:12px 4px;cursor:pointer;user-select:none;-webkit-user-select:none;border-top:1px solid var(--ux-line)}
+.u014-in{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.u014-box{position:relative;width:26px;height:26px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ux-line-2);transition:box-shadow .3s var(--ux-ease),transform .45s var(--ux-spring)}
+.u014-box::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(140deg,#8B6CFF,#5B8CFF);transform:scale(0);transition:transform .45s var(--ux-spring)}
+.u014-box svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.u014-box path{stroke-dasharray:18;stroke-dashoffset:18;transition:stroke-dashoffset .35s var(--ux-ease)}
+.u014-row:hover .u014-box{box-shadow:inset 0 0 0 2px var(--ux-accent)}
+.u014-row:active .u014-box{transform:scale(.86)}
+.u014-in:focus-visible+.u014-box{outline:2px solid var(--ux-accent);outline-offset:3px}
+.u014-in:checked+.u014-box{box-shadow:none}
+.u014-in:checked+.u014-box::before{transform:scale(1)}
+.u014-in:checked+.u014-box path{stroke-dashoffset:0;transition-delay:.12s}
+.u014-t{position:relative;font-size:15.5px;font-weight:600;letter-spacing:-.02em;color:var(--ux-ink);transition:color .4s var(--ux-ease)}
+.u014-t::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;border-radius:2px;background:var(--ux-ink-3);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--ux-ease)}
+.u014-in:checked~.u014-t{color:var(--ux-ink-3)}
+.u014-in:checked~.u014-t::after{transform:scaleX(1);transition-delay:.18s}
+.u014-tag{margin-left:auto;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:650;background:color-mix(in srgb,var(--k) 15%,transparent);color:var(--k);white-space:nowrap;transition:opacity .4s var(--ux-ease)}
+.u014-in:checked~.u014-tag{opacity:.4}
+.u014-act{display:flex;gap:8px;justify-content:flex-end;padding-top:12px;border-top:1px solid var(--ux-line)}
+.u014-act button{height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--ux-surface-2);font-size:13px;font-weight:700;color:var(--ux-ink)}
+
+/* ===== Lucian #070 겹쳐 쌓이는 토스트 (화면 오른쪽 아래 알림) ===== */
+/* Lucian UX/UI Prompt #070 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#070 */
+.u070{position:fixed;right:20px;bottom:20px;z-index:90;width:350px;max-width:calc(100vw - 32px);height:0;pointer-events:none}
+.u070-zone{position:absolute;left:0;right:0;bottom:0;height:300px;outline:none;pointer-events:none}
+.u070-t{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 12px 12px 14px;border-radius:20px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 16px 30px -18px var(--ux-shadow-strong);transform-origin:50% 100%;transform:translate(var(--dx,0px),var(--y,0px)) scale(var(--s,1));opacity:var(--o,1);transition:transform .5s var(--ux-spring),opacity .35s;touch-action:pan-y;user-select:none;-webkit-user-select:none;pointer-events:auto}
+.u070-t.drag{transition:none}
+.u070-t.enter{transform:translateY(90px) scale(.9);opacity:0}
+.u070-t.leave{transform:translate(var(--dx,0px),var(--y,0px)) scale(var(--s,1));opacity:0;pointer-events:none}
+.u070-t.leave.side{transform:translate(calc(var(--dir,1) * 420px),var(--y,0px)) rotate(calc(var(--dir,1) * 8deg))}
+.u070-t>*{transition:opacity .25s}
+.u070-t.back>*{opacity:0}
+.u070-ic{width:36px;height:36px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.u070-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.u070-ic i{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:u070-spin .7s linear infinite}
+@keyframes u070-spin{to{transform:rotate(360deg)}}
+.u070-tx{flex:1;min-width:0}
+.u070-tx b{display:block;font-size:14px;font-weight:780;letter-spacing:-.02em}
+.u070-tx small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--ux-ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u070-x{width:30px;height:30px;flex:none;border:0;padding:0;border-radius:50%;display:grid;place-items:center;background:none;color:var(--ux-ink-3)}
+.u070-x:hover{background:var(--ux-surface-2);color:var(--ux-ink)}
+.u070-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.u070-x:focus-visible{outline:2px solid var(--ux-accent);outline-offset:1px}
+.u070-bar{position:absolute;left:16px;right:16px;bottom:0;height:2px;border-radius:2px;background:var(--c);opacity:.5;transform-origin:0 50%;transform:scaleX(var(--left,1))}
+.u070-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero{grid-template-columns:1fr}
+  .rule-grid{grid-template-columns:1fr}
+  .effect-grid{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .nav nav a{padding:8px 10px;font-size:14px}
+}
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;height:auto;padding:10px 0;gap:10px}
+  .nav nav{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none}
+  .nav nav a{flex:1 0 auto;text-align:center}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  .hero h1{font-size:27px}
+  .hero p{font-size:15.5px}
+  section{padding:36px 0 18px}
+  .ex-grid,.case-grid{grid-template-columns:1fr}
+  .effect-grid{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr}
+  .sheet{padding:20px;border-radius:26px}
+  .u070{right:16px;bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media print{
+  header,.blob,.hero,#examples,#school,#share,#tips,footer,.u070,.u014-act{display:none!important}
+  body{background:#fff}
+  .two{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="blob a" aria-hidden="true"></div><div class="blob b" aria-hidden="true"></div><div class="blob c" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">B</span><span>Brity 메신저 활용 사례<small>함께 만드는 학교 소통</small></span></a>
+    <nav aria-label="주 메뉴">
+      <a href="#examples">상황별 예시</a>
+      <a href="#school">운영 사례</a>
+      <a href="#share">사례 나눔</a>
+      <a href="#check">정착 체크</a>
+      <a href="https://gone.cap89.com/">📚 자료실</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">✨ PART 3 · 활용 사례</span>
+        <h1>학교 메신저 활용,<br><span class="g">사례로 함께 배워요</span></h1>
+        <p>공지·대화·쪽지·드라이브를 <strong>언제, 어떻게 나눠 쓰면 좋은지</strong> 상황별 예시로 살펴보고, 선생님들이 직접 나눈 <strong>우리 학교 활용 사례</strong>를 찾아보세요.</p>
+        <div class="cta">
+          <a class="btn p" href="#share">💬 사례 둘러보기</a>
+          <button class="btn s" type="button" data-open-form>✍️ 우리 학교 사례 나누기</button>
+        </div>
+      </div>
+      <div class="glass stats" aria-label="사례 현황">
+        <div class="stat"><b id="stTotal">–</b><span>나눈 사례</span></div>
+        <div class="stat"><b id="stLikes">–</b><span>받은 공감</span></div>
+        <div class="stat"><b id="stSchools">–</b><span>참여 학교</span></div>
+        <div class="stat"><b id="stCheck">0/10</b><span>내 정착 체크</span></div>
+        <p class="note">💡 사례는 구글 시트에 모여 모든 선생님께 실시간으로 공유됩니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 상황별 적용 예시 -->
+  <section id="examples">
+    <div class="wrap">
+      <div class="kicker">EXAMPLES</div>
+      <h2>📌 상황별 적용 예시</h2>
+      <p class="lead">같은 내용이라도 <strong>어떤 기능으로 보내느냐</strong>에 따라 전달력이 달라집니다. 자주 만나는 다섯 가지 상황입니다.</p>
+      <div class="ex-grid">
+        <article class="glass ex">
+          <div class="ex-top"><span class="ex-n">1</span><h3>전 교직원 공식 안내</h3><span class="ex-ic" aria-hidden="true">📣</span></div>
+          <span class="tool">워크스페이스 공지</span>
+          <p>교무·행정의 공식 업무 안내는 <strong>교직원 워크스페이스 공지</strong>로 올려 기록이 남게 합니다.</p>
+          <div class="bubble"><span class="who">교무부</span>📌 [안내] 12월 교직원 협의회 · 12/4(수) 15:00 · 시청각실 · 학년별 건의 사항 미리 정리해 주세요.<div class="rx"><span>✅ 23</span><span>👍 5</span></div></div>
+        </article>
+        <article class="glass ex">
+          <div class="ex-top"><span class="ex-n">2</span><h3>장소 변경 등 짧은 안내</h3><span class="ex-ic" aria-hidden="true">🔔</span></div>
+          <span class="tool">대화방 공지</span>
+          <p>학년·부서 안의 간단한 변경 사항은 <strong>대화방 상단 공지</strong>로 고정해 새로 들어온 분도 바로 봅니다.</p>
+          <div class="bubble"><span class="who">3학년 대화방 · 공지</span>오늘 학년 협의 장소가 3-1 교실 → <b>도서실</b>로 바뀌었습니다.<div class="rx"><span>✅ 6</span></div></div>
+        </article>
+        <article class="glass ex">
+          <div class="ex-top"><span class="ex-n">3</span><h3>담당자에게 개별 문의</h3><span class="ex-ic" aria-hidden="true">💬</span></div>
+          <span class="tool">1:1 대화</span>
+          <p>나에게만 해당하는 질문은 전체방 대신 <strong>담당자와 1:1 대화</strong>로 묻고, 공통 질문만 공지로 정리합니다.</p>
+          <div class="bubble"><span class="who">→ 정보부 담당자</span>선생님, 우리 반 태블릿 2대가 충전이 안 되는데 교체 신청은 어떻게 하나요?</div>
+        </article>
+        <article class="glass ex">
+          <div class="ex-top"><span class="ex-n">4</span><h3>개별 업무 자료 전달</h3><span class="ex-ic" aria-hidden="true">✉️</span></div>
+          <span class="tool">쪽지</span>
+          <p>특정 선생님께 보내는 파일·문서는 <strong>쪽지</strong>로 보내 수신 확인을 하고, 필요하면 발신 취소도 할 수 있습니다.</p>
+          <div class="bubble"><span class="who">쪽지 · 첨부 1</span>📎 2학기_방과후_수요조사_결과.hwp — 확인 부탁드립니다.</div>
+        </article>
+        <article class="glass ex">
+          <div class="ex-top"><span class="ex-n">5</span><h3>여럿이 함께 쓰는 문서</h3><span class="ex-ic" aria-hidden="true">🗂️</span></div>
+          <span class="tool">드라이브 + 워크스페이스</span>
+          <p>평가계획처럼 함께 고치는 문서는 <strong>워크스페이스 드라이브의 원본 한 개</strong>를 공유해 최신본 혼란을 없앱니다.</p>
+          <div class="bubble"><span class="who">6학년 워크스페이스 · 드라이브</span>📄 6학년_평가계획_1201.hwp — 각 반 칸만 수정해 주세요 🙏<div class="rx"><span>👀 4</span><span>✅ 3</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 학교 운영 사례 -->
+  <section id="school">
+    <div class="wrap">
+      <div class="kicker">SCHOOL CASE</div>
+      <h2>🏫 학교 운영 사례 한눈에 보기</h2>
+      <p class="lead">메신저 정착이 잘 된 학교들은 <strong>세 가지 원칙</strong>과 <strong>간단한 규칙 표</strong>를 먼저 정하고 시작했습니다.</p>
+      <div class="rule-grid">
+        <div class="glass rule"><div class="em" aria-hidden="true">📦</div><h3>인수인계는 드라이브에</h3><p>업무 자료를 개인 PC가 아닌 <strong>부서 워크스페이스 드라이브</strong>에 모아 다음 담당자가 그대로 이어받습니다.</p></div>
+        <div class="glass rule"><div class="em" aria-hidden="true">🤝</div><h3>협업은 문서 하나로</h3><p>수합이 필요한 문서는 <strong>원본 한 개를 함께 편집</strong>하고, 파일을 주고받지 않습니다.</p></div>
+        <div class="glass rule"><div class="em" aria-hidden="true">📣</div><h3>공지와 대화는 분리</h3><p>공식 안내는 <strong>공지</strong>, 질문과 의견은 <strong>대화</strong>로 나눠 중요한 소식이 묻히지 않게 합니다.</p></div>
+      </div>
+      <div class="glass table-wrap">
+        <table>
+          <caption class="sr">워크스페이스 구성과 이용 규칙</caption>
+          <thead><tr><th>워크스페이스</th><th>구성원</th><th>무엇을 올리나요</th><th>이용 규칙</th></tr></thead>
+          <tbody>
+            <tr><td><b>📣 교직원 공지</b></td><td>전 교직원</td><td>공식 업무 안내, 일정, 제출 기한</td><td>관리자·부장만 글쓰기, 확인 후 ✅ 반응</td></tr>
+            <tr><td><b>🤝 업무 협업</b></td><td>부서·학년별</td><td>협업 문서, 인수인계 자료, 회의록</td><td>원본 한 개 공유, 파일명 규칙 지키기</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="glass table-wrap">
+        <table>
+          <caption class="sr">파일명 규칙</caption>
+          <thead><tr><th>파일명 규칙</th><th>예시</th></tr></thead>
+          <tbody>
+            <tr><td>[학년/부서]_[문서명]_[날짜 4자리]</td><td><code>6학년_평가계획_1201</code></td></tr>
+            <tr><td>수합 문서는 끝에 [반/이름]</td><td><code>교무부_연수이수현황_1203_3반</code></td></tr>
+            <tr><td>최종본만 ‘최종’ 표시</td><td><code>교육과정부_운영계획_0228_최종</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 사례 나눔 (GAS 백엔드) -->
+  <section id="share">
+    <div class="wrap">
+      <div class="kicker">SHARE</div>
+      <h2>💬 선생님들이 나눈 활용 사례</h2>
+      <p class="lead">우리 학교에서 효과 있었던 방법을 나눠 주세요. <strong>공감 ❤️</strong>을 많이 받은 사례는 연수 자료로도 소개됩니다.</p>
+      <p class="demo-note" id="demoNote">⚠️ 지금은 서버에 연결되지 않아 예시 데이터를 보여 주고 있어요.</p>
+
+      <div class="ux u039" id="catTabs">
+        <div class="u039-tabs" role="tablist" aria-label="사례 분류">
+          <span class="u039-pill" aria-hidden="true"></span>
+          <button class="u039-tab" type="button" role="tab" aria-selected="true" data-cat="all">전체<em></em></button>
+          <button class="u039-tab" type="button" role="tab" aria-selected="false" data-cat="notice">📣 공지<em></em></button>
+          <button class="u039-tab" type="button" role="tab" aria-selected="false" data-cat="collab">🤝 협업<em></em></button>
+          <button class="u039-tab" type="button" role="tab" aria-selected="false" data-cat="talk">💬 소통<em></em></button>
+          <button class="u039-tab" type="button" role="tab" aria-selected="false" data-cat="file">🗂️ 자료관리<em></em></button>
+          <button class="u039-tab" type="button" role="tab" aria-selected="false" data-cat="etc">✨ 기타<em></em></button>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-top:14px">
+        <label class="search"><span class="sr">사례 검색</span><input id="q" type="search" placeholder="제목·학교·내용·태그로 검색 (예: 쪽지, 평가계획)"></label>
+        <select class="sort" id="sort" aria-label="정렬"><option value="new">최신순</option><option value="like">공감순</option></select>
+        <button class="btn p" type="button" data-open-form>✍️ 사례 나누기</button>
+      </div>
+
+      <div class="case-grid" id="caseGrid" role="tabpanel" aria-live="polite">
+        <div class="sk"></div><div class="sk"></div><div class="sk"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 정착 체크리스트 + 유의점 -->
+  <section id="check">
+    <div class="wrap">
+      <div class="kicker">CHECKLIST</div>
+      <h2>✅ 우리 학교 정착 체크리스트</h2>
+      <p class="lead">체크한 내용은 <strong>이 기기에만 저장</strong>됩니다. 인쇄하거나 PDF로 저장해 협의회 자료로 쓰세요.</p>
+      <div class="two">
+        <div class="ux u014" id="checklist">
+          <div class="u014-head">
+            <div>
+              <b>정착 단계 점검</b>
+              <span class="u014-sub" aria-live="polite"><span>하나씩 체크해 보세요</span><span>🎉 정착 준비를 모두 마쳤어요</span></span>
+            </div>
+            <div class="u014-ring" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><circle class="bg" cx="24" cy="24" r="20"/><circle class="fg" cx="24" cy="24" r="20"/></svg>
+              <span class="u014-num">0/10</span>
+              <span class="u014-done"><svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4"/></svg></span>
+            </div>
+          </div>
+          <ul class="u014-list"></ul>
+          <div class="u014-act"><button type="button" id="ckPrint">🖨️ 인쇄/PDF</button><button type="button" id="ckReset">↺ 전체 초기화</button></div>
+        </div>
+        <div id="tips">
+          <h3 style="margin:0 0 12px">⚠️ 현장 활용 시 유의할 점</h3>
+          <div class="tip-list">
+            <div class="tip"><span class="em" aria-hidden="true">🕘</span><div><b>근무 시간을 지켜 주세요</b><p>퇴근 후·주말 메시지는 예약 발송을 활용해 다음 근무 시간에 도착하게 합니다.</p></div></div>
+            <div class="tip"><span class="em" aria-hidden="true">🔐</span><div><b>개인정보는 메신저로 보내지 않기</b><p>학생 성적·상담 기록 등은 업무관리시스템 등 정해진 경로를 이용합니다.</p></div></div>
+            <div class="tip"><span class="em" aria-hidden="true">🐢</span><div><b>한 번에 다 바꾸지 않기</b><p>공지부터 시작해 대화·드라이브로 천천히 넓히면 거부감이 줄어듭니다.</p></div></div>
+            <div class="tip"><span class="em" aria-hidden="true">🙋</span><div><b>도움 줄 사람을 정해 두기</b><p>학년별 ‘메신저 도우미’ 한 분이 있으면 질문이 빠르게 해결됩니다.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker">EFFECT</div>
+      <h2>🌱 이렇게 달라졌어요</h2>
+      <p class="lead">정착 사례 학교에서 공통으로 이야기한 변화입니다.</p>
+      <div class="effect-grid">
+        <div class="glass effect"><div class="em" aria-hidden="true">⏱️</div><h3>수합 시간 단축</h3><p>파일을 주고받지 않고 <strong>원본 하나</strong>로 끝냅니다.</p></div>
+        <div class="glass effect"><div class="em" aria-hidden="true">🔎</div><h3>놓치는 공지 감소</h3><p>공지와 대화가 나뉘어 <strong>중요한 소식이 보입니다</strong>.</p></div>
+        <div class="glass effect"><div class="em" aria-hidden="true">📦</div><h3>쉬운 인수인계</h3><p>업무 자료가 <strong>드라이브에 그대로</strong> 남습니다.</p></div>
+        <div class="glass effect"><div class="em" aria-hidden="true">😊</div><h3>부담 없는 소통</h3><p>반응 이모지로 <strong>짧고 가볍게</strong> 확인합니다.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 JP Park · 함께 배우고 나누는 디지털 학교</p>
+  <p>이 사이트는 학교 현장 활용을 돕기 위한 참고 자료입니다. Brity Messenger는 해당 권리자의 상표입니다.</p>
+  <p>UI 요소: Lucian UX/UI Prompt #039 · #022 · #014 · #070 (MIT License © 2026 Seokwoooo)</p>
+</footer>
+
+<!-- 사례 등록 모달 -->
+<div class="modal" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="sheet">
+    <button class="x" type="button" data-close aria-label="닫기">×</button>
+    <div class="kicker">NEW CASE</div>
+    <h2 id="formTitle">✍️ 우리 학교 사례 나누기</h2>
+    <p class="lead" style="margin-bottom:14px">등록한 사례는 바로 모든 선생님께 보입니다. <strong>학생·교직원 개인정보는 적지 말아 주세요.</strong></p>
+    <form class="form" id="caseForm" novalidate>
+      <div><label for="f-cat">분류 <i>*</i></label>
+        <select id="f-cat" name="category"><option value="notice">📣 공지</option><option value="collab">🤝 협업</option><option value="talk">💬 소통</option><option value="file">🗂️ 자료관리</option><option value="etc">✨ 기타</option></select></div>
+      <div><label for="f-level">학교급</label>
+        <select id="f-level" name="level"><option>초등</option><option>중학교</option><option>고등학교</option><option>특수</option><option>기관</option><option>기타</option></select></div>
+      <div><label for="f-school">학교 이름</label><input id="f-school" name="school" maxlength="30" placeholder="예: 은행초 (비우면 ‘익명 학교’)"></div>
+      <div><label for="f-author">작성자 표시</label><input id="f-author" name="author" maxlength="20" placeholder="예: 3학년 부장 (비우면 ‘익명’)"></div>
+      <div class="full"><label for="f-title">사례 제목 <i>*</i></label><input id="f-title" name="title" maxlength="60" required placeholder="예: 학년 협의록은 워크스페이스 드라이브에 하나로"></div>
+      <div class="full"><label for="f-sit">어떤 상황이었나요?</label><textarea id="f-sit" name="situation" maxlength="500" placeholder="전에는 어떤 불편이 있었는지 적어 주세요."></textarea></div>
+      <div class="full"><label for="f-how">이렇게 활용했어요 <i>*</i></label><textarea id="f-how" name="how" maxlength="800" required placeholder="사용한 기능(공지·대화·쪽지·드라이브 등)과 방법을 적어 주세요."></textarea></div>
+      <div class="full"><label for="f-eff">달라진 점</label><textarea id="f-eff" name="effect" maxlength="400" placeholder="시간 절약, 소통 변화 등"></textarea></div>
+      <div class="full"><label for="f-tags">태그</label><input id="f-tags" name="tags" maxlength="80" placeholder="쉼표로 구분 (예: 공지,드라이브,파일명)"><div class="hint">검색에 쓰입니다.</div></div>
+      <label class="hp" aria-hidden="true">웹사이트<input name="website" tabindex="-1" autocomplete="off"></label>
+    </form>
+    <div class="sheet-foot"><button class="btn s" type="button" data-close>취소</button><button class="btn p" type="submit" form="caseForm" id="submitBtn">📮 등록하기</button></div>
+  </div>
+</div>
+
+<!-- Lucian UX/UI Prompt #070 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#070 -->
+<div class="ux u070" id="toaster">
+  <div class="u070-zone" role="region" aria-label="알림" tabindex="-1">
+    <div class="u070-live" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+/* ============ 설정 ============ */
+// Apps Script 웹 앱 주소 (/exec). 비워 두면 예시 데이터로 미리보기합니다.
+var API_URL = '';
+
+var CAT = {
+  notice: ['📣 공지', '#3b63f6'], collab: ['🤝 협업', '#2bb39a'], talk: ['💬 소통', '#8b5cf6'],
+  file: ['🗂️ 자료관리', '#f59e0b'], etc: ['✨ 기타', '#e5486b']
+};
+var SAMPLE = [
+  { id: 'ex1', createdAt: '2026-11-26T09:00:00Z', category: 'notice', level: '초등', school: '예시 사례', author: '교무부', title: '전 교직원 공지는 워크스페이스 공지로 한 번에', situation: '회의 일정·제출 기한 안내가 쪽지, 단톡, 구두로 흩어져 놓치는 선생님이 많았습니다.', how: '교무부가 [교직원 공지] 워크스페이스에 📌 말머리 형식(무엇·언제·어디서·할 일)으로 올리고, 확인한 선생님은 ✅ 반응을 남깁니다.', effect: '누가 확인했는지 한눈에 보이고, 같은 질문이 줄었습니다.', tags: '공지,워크스페이스,반응', likes: 3 },
+  { id: 'ex2', createdAt: '2026-11-27T09:00:00Z', category: 'file', level: '초등', school: '예시 사례', author: '6학년 부장', title: '학년 평가계획은 드라이브 한 파일로 함께 작성', situation: '반마다 파일을 따로 만들어 보내다 보니 최종본이 무엇인지 헷갈렸습니다.', how: '학년 워크스페이스 드라이브에 평가계획 원본 하나를 올리고, 각 반 담임이 같은 파일의 자기 반 칸만 수정합니다.', effect: '수합 시간이 크게 줄고 최신본 논란이 사라졌습니다.', tags: '드라이브,협업문서,파일명규칙', likes: 2 },
+  { id: 'ex3', createdAt: '2026-11-28T09:00:00Z', category: 'talk', level: '중학교', school: '예시 사례', author: '정보부', title: '개별 문의는 담당자 1:1 대화방으로', situation: '전체방에 개인 문의가 올라오면 공지가 묻혔습니다.', how: '업무 담당자를 대화방 상단에 고정하고, 개인 문의는 1:1 대화로 보내기로 약속했습니다.', effect: '공지 채널이 깔끔해지고 응답도 빨라졌습니다.', tags: '대화방,1:1문의,약속', likes: 1 }
+];
+var CHECK = [
+  ['관리자·부장 협의로 도입 일정 정하기', '준비', 'var(--ux-accent)'],
+  ['전 교직원 계정 로그인·자동 로그인 설정', '준비', 'var(--ux-accent)'],
+  ['교직원 공지 워크스페이스 만들기', '구성', 'var(--ux-mint)'],
+  ['부서·학년 협업 워크스페이스 만들기', '구성', 'var(--ux-mint)'],
+  ['사용 약속(공지·대화 구분) 공유하기', '약속', 'var(--ux-warn)'],
+  ['파일명 규칙 정하고 안내하기', '약속', 'var(--ux-warn)'],
+  ['공지 말머리 템플릿 배포하기', '약속', 'var(--ux-warn)'],
+  ['학년별 메신저 도우미 정하기', '운영', 'var(--ux-danger)'],
+  ['첫 달 사용 후 짧은 설문하기', '운영', 'var(--ux-danger)'],
+  ['우리 학교 사례 이 사이트에 나누기', '나눔', '#8b5cf6']
+];
+
+/* ============ 공통 ============ */
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fmtDate(s) { var d = new Date(s); return isNaN(d) ? '' : (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+function api(body) {
+  return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+}
+
+/* ============ #070 토스트 (window.toast 로 사용) ============ */
+(function () {
+  var root = document.getElementById('toaster');
+  var zone = root.querySelector('.u070-zone'), live = root.querySelector('.u070-live');
+  var ICON = { ok: '<svg viewBox="0 0 18 18"><path d="M4 9.4l3.2 3.2L14 5.6"/></svg>', err: '<svg viewBox="0 0 18 18"><path d="M9 5v5M9 13h.01"/></svg>', info: '<svg viewBox="0 0 18 18"><path d="M3.5 4.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>', wait: '<i></i>' };
+  var COL = { ok: 'var(--ux-mint)', err: 'var(--ux-danger)', info: 'var(--ux-accent)', wait: 'var(--ux-warn)' };
+  var list = [], open = false, DUR = 4500, seq = 0;
+  // 접혀 있을 때는 뒤 알림을 작게 겹치고, 펼치면 높이만큼 위로 쌓아 목록처럼 보여 줍니다
+  function layout() {
+    var acc = 0;
+    list.forEach(function (t, i) {
+      var el = t.el;
+      el.classList.toggle('back', !open && i > 0);
+      if (open) { el.style.setProperty('--y', -acc + 'px'); el.style.setProperty('--s', 1); el.style.setProperty('--o', 1); acc += el.offsetHeight + 8; }
+      else { el.style.setProperty('--y', -(i * 14) + 'px'); el.style.setProperty('--s', (1 - i * 0.06).toFixed(2)); el.style.setProperty('--o', i > 2 ? 0 : 1); }
+      el.style.zIndex = 50 - i;
+      el.inert = !open && i > 0;
+    });
+  }
+  function remove(t, dir) {
+    var i = list.indexOf(t);
+    if (i < 0) return;
+    list.splice(i, 1);
+    t.el.classList.add('leave');
+    if (dir) { t.el.style.setProperty('--dir', dir); t.el.classList.add('side'); }
+    setTimeout(function () { t.el.remove(); }, 450);
+    layout();
+  }
+  function update(t, k, title, sub) {
+    t.el.style.setProperty('--c', COL[k]);
+    t.el.setAttribute('role', k === 'err' ? 'alert' : 'status');
+    t.el.querySelector('.u070-ic').innerHTML = ICON[k];
+    t.el.querySelector('b').textContent = title; t.el.querySelector('small').textContent = sub || '';
+    live.textContent = title;
+    t.left = k === 'wait' ? Infinity : DUR;
+  }
+  function push(k, title, sub) {
+    var el = document.createElement('div');
+    el.className = 'u070-t enter';
+    el.innerHTML = '<span class="u070-ic" aria-hidden="true"></span><span class="u070-tx"><b></b><small></small></span><button class="u070-x" type="button" aria-label="알림 닫기"><svg viewBox="0 0 14 14"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7"/></svg></button><span class="u070-bar" aria-hidden="true"></span>';
+    var t = { el: el, left: DUR, id: ++seq };
+    zone.appendChild(el);
+    list.unshift(t);
+    update(t, k, title, sub);
+    void el.offsetWidth;
+    el.classList.remove('enter');
+    layout();
+    el.querySelector('.u070-x').addEventListener('click', function () { remove(t); });
+    // 옆으로 밀어 닫기
+    var sx = 0, dx = 0, down = false;
+    el.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; down = true; sx = e.clientX; dx = 0; el.setPointerCapture(e.pointerId); el.classList.add('drag'); });
+    el.addEventListener('pointermove', function (e) { if (!down) return; dx = e.clientX - sx; el.style.setProperty('--dx', dx + 'px'); el.style.setProperty('--o', Math.max(0.2, 1 - Math.abs(dx) / 260)); });
+    var end = function () { if (!down) return; down = false; el.classList.remove('drag'); if (Math.abs(dx) > 90) remove(t, dx > 0 ? 1 : -1); else { el.style.setProperty('--dx', '0px'); layout(); } };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    return { done: function (k2, a, b) { if (list.indexOf(t) < 0) return push(k2, a, b); update(t, k2, a, b); }, close: function () { remove(t); } };
+  }
+  // 펼쳐 둔 동안은 남은 시간이 줄지 않습니다
+  var last = performance.now();
+  (function loop(now) {
+    var dt = now - last; last = now;
+    if (!open) list.slice().forEach(function (t, i) {
+      if (i > 0 || t.left === Infinity) return;
+      t.left -= dt;
+      t.el.style.setProperty('--left', Math.max(0, t.left / DUR).toFixed(3));
+      if (t.left <= 0) remove(t);
+    });
+    requestAnimationFrame(loop);
+  })(last);
+  function setOpen(v) { if (open === v) return; open = v; layout(); }
+  zone.addEventListener('pointerover', function (e) { if (e.pointerType === 'mouse' && e.target.closest('.u070-t')) setOpen(true); });
+  zone.addEventListener('pointerout', function (e) { if (e.pointerType === 'mouse' && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.u070-t'))) setOpen(false); });
+  zone.addEventListener('focusin', function () { setOpen(true); });
+  zone.addEventListener('focusout', function (e) { if (!zone.contains(e.relatedTarget)) setOpen(false); });
+  zone.addEventListener('click', function (e) { if (!e.target.closest('button') && list.length > 1) setOpen(!open); });
+  window.toast = push;
+})();
+
+/* ============ #022 공감 하트 (카드마다 만듭니다) ============ */
+var HEART_SVG = '<svg viewBox="0 0 52 52"><defs><linearGradient id="GID" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A93"/><stop offset="1" stop-color="#F0264D"/></linearGradient></defs><path class="u022-f" style="fill:url(#GID)" d="M26 45S5 33 5 18.5C5 11.6 10.4 7 16.4 7c4.3 0 7.6 2.3 9.6 5.6C28 9.3 31.3 7 35.6 7 41.6 7 47 11.6 47 18.5 47 33 26 45 26 45z"/><path class="u022-o" d="M26 45S5 33 5 18.5C5 11.6 10.4 7 16.4 7c4.3 0 7.6 2.3 9.6 5.6C28 9.3 31.3 7 35.6 7 41.6 7 47 11.6 47 18.5 47 33 26 45 26 45z"/></svg>';
+var DOTS = [[0, '#FF4D6D', '#FFB26B'], [51, '#8B6CFF', '#FF7A93'], [103, '#FFB547', '#22C3A6'], [154, '#FF4D6D', '#8B6CFF'], [206, '#22C3A6', '#FFB547'], [257, '#FF7A93', '#3D8BFF'], [309, '#3D8BFF', '#FF4D6D']];
+function heartHTML(c, liked) {
+  var gid = 'u022-g-' + esc(c.id);
+  return '<div class="ux u022' + (liked ? ' is-on' : '') + '" data-id="' + esc(c.id) + '">' +
+    '<button class="u022-btn" type="button" aria-pressed="' + liked + '" aria-label="공감하기">' +
+    '<span class="u022-ring" aria-hidden="true"></span>' +
+    DOTS.map(function (d) { return '<span class="u022-dot" style="--a:' + d[0] + 'deg;--c:' + d[1] + ';--c2:' + d[2] + '" aria-hidden="true"><i></i><i></i></span>'; }).join('') +
+    '<span class="u022-heart" aria-hidden="true">' + HEART_SVG.replace(/GID/g, gid) + '</span></button>' +
+    '<p class="u022-meta"><span class="u022-roll" aria-live="polite"><span>' + (c.likes || 0) + '</span><span></span></span>공감</p></div>';
+}
+function initHeart(root, c) {
+  var btn = root.querySelector('.u022-btn'), roll = root.querySelector('.u022-roll'), outline = root.querySelector('.u022-o');
+  var on = root.classList.contains('is-on'), ci = 0, t = 0, busy = false;
+  if (on) outline.style.stroke = 'transparent';
+  function rollTo(v, up) {
+    var cur = roll.children[ci], nxt = roll.children[1 - ci];
+    nxt.style.transition = 'none';
+    nxt.textContent = v;
+    nxt.style.transform = 'translateY(' + (up ? 100 : -100) + '%)'; nxt.style.opacity = '0';
+    void nxt.offsetWidth;
+    nxt.style.transition = '';
+    nxt.style.transform = 'none'; nxt.style.opacity = '1';
+    cur.style.transform = 'translateY(' + (up ? -100 : 100) + '%)'; cur.style.opacity = '0';
+    ci = 1 - ci;
+  }
+  btn.addEventListener('click', function () {
+    if (busy) return;
+    on = !on;
+    c.likes = Math.max(0, (c.likes || 0) + (on ? 1 : -1));
+    root.classList.toggle('is-on', on);
+    btn.setAttribute('aria-pressed', String(on));
+    outline.style.stroke = on ? 'transparent' : '';
+    rollTo(c.likes, on);
+    root.classList.remove('is-pop');
+    clearTimeout(t);
+    // 좋아요를 누를 때만 터지는 효과를 보여 줍니다. 취소는 조용히 돌아갑니다
+    if (on && !rm) { void root.offsetWidth; root.classList.add('is-pop'); t = setTimeout(function () { root.classList.remove('is-pop'); }, 900); }
+    var liked = store('brity-liked') || {};
+    if (on) liked[c.id] = 1; else delete liked[c.id];
+    store('brity-liked', liked);
+    updateStats();
+    if (!API_URL) return;
+    busy = true;
+    api({ action: 'like', id: c.id, delta: on ? 1 : -1 }).then(function (r) {
+      busy = false;
+      if (r.ok && r.likes !== c.likes) { c.likes = r.likes; rollTo(r.likes, true); updateStats(); }
+    }).catch(function () { busy = false; toast('err', '공감을 저장하지 못했어요', '네트워크 연결을 확인해 주세요'); });
+  });
+}
+
+/* ============ 사례 목록 ============ */
+var CASES = [], curCat = 'all';
+var grid = document.getElementById('caseGrid'), qIn = document.getElementById('q'), sortSel = document.getElementById('sort');
+
+function render() {
+  var q = qIn.value.trim().toLowerCase();
+  var liked = store('brity-liked') || {};
+  var rows = CASES.filter(function (c) {
+    if (curCat !== 'all' && c.category !== curCat) return false;
+    if (!q) return true;
+    return [c.title, c.school, c.author, c.situation, c.how, c.effect, c.tags, c.level].join(' ').toLowerCase().indexOf(q) >= 0;
+  });
+  rows.sort(sortSel.value === 'like' ? function (a, b) { return (b.likes || 0) - (a.likes || 0); } : function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+  if (!rows.length) {
+    grid.innerHTML = '<div class="state glass"><span class="em" aria-hidden="true">🔎</span>' + (q ? '‘' + esc(qIn.value) + '’에 맞는 사례가 없어요. 다른 낱말로 찾아보거나' : '아직 이 분류의 사례가 없어요.') + ' 첫 사례를 나눠 주세요!<br><br><button class="btn p" type="button" data-open-form>✍️ 사례 나누기</button></div>';
+    return;
+  }
+  grid.innerHTML = rows.map(function (c, i) {
+    var k = CAT[c.category] || CAT.etc;
+    var tags = String(c.tags || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    var long = (c.situation || c.effect);
+    return '<article class="glass case in" style="transition-delay:' + Math.min(i, 8) * 45 + 'ms">' +
+      '<div class="case-meta"><span class="chip" style="--k:' + k[1] + '">' + k[0] + '</span><span class="chip gray">' + esc(c.level) + '</span><span class="chip gray">🏫 ' + esc(c.school) + '</span></div>' +
+      '<h3>' + esc(c.title) + '</h3><dl>' +
+      (c.situation ? '<div class="more"><dt>이런 상황이었어요</dt><dd>' + esc(c.situation) + '</dd></div>' : '') +
+      '<div><dt>이렇게 활용했어요</dt><dd>' + esc(c.how) + '</dd></div>' +
+      (c.effect ? '<div class="more"><dt>달라진 점</dt><dd>' + esc(c.effect) + '</dd></div>' : '') + '</dl>' +
+      (tags.length ? '<div class="tags">' + tags.map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+      '<div class="case-foot">' + heartHTML(c, !!liked[c.id]) + '<span class="by">' + esc(c.author) + ' · ' + fmtDate(c.createdAt) + '</span>' +
+      (long ? '<button class="tog" type="button" aria-expanded="false">자세히 ▾</button>' : '') + '</div></article>';
+  }).join('');
+  Array.prototype.forEach.call(grid.querySelectorAll('.u022'), function (el) {
+    var c = CASES.filter(function (x) { return String(x.id) === el.getAttribute('data-id'); })[0];
+    if (c) initHeart(el, c);
+  });
+  requestAnimationFrame(function () { Array.prototype.forEach.call(grid.querySelectorAll('.case.in'), function (el) { el.classList.remove('in'); }); });
+}
+grid.addEventListener('click', function (e) {
+  var b = e.target.closest('.tog');
+  if (!b) return;
+  var card = b.closest('.case'), open = card.classList.toggle('open');
+  b.setAttribute('aria-expanded', String(open));
+  b.textContent = open ? '접기 ▴' : '자세히 ▾';
+});
+qIn.addEventListener('input', render);
+sortSel.addEventListener('change', render);
+
+function countUp(el, to) {
+  var from = parseInt(el.textContent, 10) || 0;
+  if (rm || from === to) { el.textContent = to; return; }
+  var t0 = performance.now();
+  (function step(now) { var p = Math.min(1, (now - t0) / 700); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
+}
+function updateStats() {
+  countUp(document.getElementById('stTotal'), CASES.length);
+  countUp(document.getElementById('stLikes'), CASES.reduce(function (s, c) { return s + (Number(c.likes) || 0); }, 0));
+  var sch = {}; CASES.forEach(function (c) { if (c.school && c.school !== '익명 학교' && c.school !== '예시 사례') sch[c.school] = 1; });
+  countUp(document.getElementById('stSchools'), Object.keys(sch).length);
+  Array.prototype.forEach.call(document.querySelectorAll('#catTabs .u039-tab'), function (t) {
+    var k = t.getAttribute('data-cat');
+    t.querySelector('em').textContent = k === 'all' ? CASES.length : CASES.filter(function (c) { return c.category === k; }).length;
+  });
+  if (window.__movePill) window.__movePill(false);
+}
+function load() {
+  if (!API_URL) { CASES = SAMPLE.slice(); document.getElementById('demoNote').style.display = 'block'; render(); updateStats(); return; }
+  fetch(API_URL + '?action=list&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (r) {
+    if (!r.ok) throw new Error(r.error);
+    CASES = r.cases || []; render(); updateStats();
+  }).catch(function () {
+    CASES = SAMPLE.slice(); document.getElementById('demoNote').style.display = 'block'; render(); updateStats();
+    toast('err', '사례를 불러오지 못했어요', '잠시 뒤 새로고침해 주세요');
+  });
+}
+
+/* ============ #039 분류 탭 ============ */
+(function () {
+  var root = document.getElementById('catTabs');
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('.u039-tab'));
+  var pill = root.querySelector('.u039-pill');
+  var cur = 0;
+  function movePill(animate) {
+    var t = tabs[cur];
+    if (!animate) pill.style.transition = 'none';
+    pill.style.setProperty('--x', t.offsetLeft + 'px');
+    pill.style.setProperty('--w', t.offsetWidth + 'px');
+    if (!animate) { void pill.offsetWidth; pill.style.transition = ''; }
+  }
+  function select(i, focus) {
+    cur = i;
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+    if (focus) tabs[i].focus();
+    tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: rm ? 'auto' : 'smooth' });
+    movePill(true);
+    curCat = tabs[i].getAttribute('data-cat');
+    render();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(i); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); select((i + d + tabs.length) % tabs.length, true); }
+    });
+    t.setAttribute('aria-controls', 'caseGrid');
+    t.tabIndex = i === 0 ? 0 : -1;
+  });
+  window.__movePill = movePill;
+  window.addEventListener('resize', function () { movePill(false); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { movePill(false); });
+  movePill(false);
+})();
+
+/* ============ #014 정착 체크리스트 ============ */
+(function () {
+  var root = document.getElementById('checklist');
+  var ul = root.querySelector('.u014-list'), num = root.querySelector('.u014-num');
+  var saved = store('brity-check') || [];
+  ul.innerHTML = CHECK.map(function (c, i) {
+    return '<li><label class="u014-row"><input class="u014-in" type="checkbox"' + (saved[i] ? ' checked' : '') + '><span class="u014-box" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M7.5 13.5l3.8 3.8 7.4-8"/></svg></span><span class="u014-t">' + esc(c[0]) + '</span><span class="u014-tag" style="--k:' + c[2] + '">' + esc(c[1]) + '</span></label></li>';
+  }).join('');
+  var ins = Array.prototype.slice.call(root.querySelectorAll('.u014-in'));
+  // 체크한 개수에 맞춰 진행 고리와 숫자를 바꾸고, 모두 끝나면 완료 표시로 바꿉니다
+  function update(save) {
+    var n = ins.filter(function (i) { return i.checked; }).length;
+    root.style.setProperty('--p', (n / ins.length).toFixed(3));
+    num.textContent = n + '/' + ins.length;
+    document.getElementById('stCheck').textContent = n + '/' + ins.length;
+    root.classList.toggle('is-all', n === ins.length);
+    if (save) {
+      store('brity-check', ins.map(function (i) { return i.checked ? 1 : 0; }));
+      if (n === ins.length) toast('ok', '정착 준비를 모두 마쳤어요 🎉', '우리 학교 사례도 나눠 주세요');
+    }
+  }
+  ins.forEach(function (i) { i.addEventListener('change', function () { update(true); }); });
+  document.getElementById('ckReset').addEventListener('click', function () { ins.forEach(function (i) { i.checked = false; }); update(true); toast('info', '체크리스트를 초기화했어요'); });
+  document.getElementById('ckPrint').addEventListener('click', function () { window.print(); });
+  update(false);
+})();
+
+/* ============ 사례 등록 ============ */
+(function () {
+  var modal = document.getElementById('formModal'), form = document.getElementById('caseForm'), btn = document.getElementById('submitBtn');
+  var lastFocus = null;
+  function open() { lastFocus = document.activeElement; modal.classList.add('show'); document.body.style.overflow = 'hidden'; setTimeout(function () { document.getElementById('f-title').focus(); }, 50); }
+  function close() { modal.classList.remove('show'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-open-form]')) open();
+    else if (e.target.closest('[data-close]') || e.target === modal) close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('show')) close(); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = {}; Array.prototype.forEach.call(form.elements, function (el) { if (el.name) d[el.name] = el.value.trim(); });
+    if (d.title.length < 4) { toast('err', '제목을 4자 이상 적어 주세요'); form.title.focus(); return; }
+    if (d.how.length < 10) { toast('err', '활용 방법을 10자 이상 적어 주세요'); form.how.focus(); return; }
+    d.action = 'add';
+    if (!API_URL) {
+      CASES.unshift({ id: 'local' + Date.now(), createdAt: new Date().toISOString(), category: d.category, level: d.level, school: d.school || '익명 학교', author: d.author || '익명', title: d.title, situation: d.situation, how: d.how, effect: d.effect, tags: d.tags, likes: 0 });
+      form.reset(); close(); curCatReset(); toast('info', '미리보기로만 추가했어요', '서버 주소를 연결하면 저장됩니다'); return;
+    }
+    btn.disabled = true;
+    var t = toast('wait', '사례를 저장하는 중…', d.title);
+    api(d).then(function (r) {
+      btn.disabled = false;
+      if (!r.ok) { t.done('err', '저장하지 못했어요', r.error || '다시 시도해 주세요'); return; }
+      t.done('ok', '사례를 나눠 주셔서 고마워요 💙', d.title);
+      form.reset(); close();
+      load();
+      document.getElementById('share').scrollIntoView({ behavior: rm ? 'auto' : 'smooth' });
+    }).catch(function () { btn.disabled = false; t.done('err', '저장하지 못했어요', '네트워크 연결을 확인해 주세요'); });
+  });
+  function curCatReset() { document.querySelector('#catTabs .u039-tab').click(); updateStats(); }
+})();
+
+/* ============ 메뉴 활성 표시 ============ */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav nav a[href^="#"]'));
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) io.observe(s); });
+})();
+
+load();
+</script>
+</body>
+</html>

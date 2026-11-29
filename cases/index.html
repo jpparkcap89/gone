@@ -344,14 +344,12 @@ footer p{margin:4px 0}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><span class="mark">B</span><span>Brity 메신저 활용 사례<small>함께 만드는 학교 소통</small></span></a>
+    <a class="brand" href="../" title="G-ONE 쉽게 배우기 첫 화면으로"><span class="mark">G1</span><span>G-ONE 쉽게 배우기<small>Brity 메신저 활용 사례</small></span></a>
     <nav aria-label="주 메뉴">
-      <a href="#examples">상황별 예시</a>
-      <a href="#school">운영 사례</a>
-      <a href="#share">사례 나눔</a>
-      <a href="#check">정착 체크</a>
-      <a href="https://gone.cap89.com/#library">📚 자료실</a>
-      <a href="https://gone.cap89.com/">🏠 처음으로</a>
+      <a href="../">처음이라면</a>
+      <a href="../#library">자료실</a>
+      <a href="../#faq">자주 묻는 질문</a>
+      <span class="navdd"><a href="./" class="navdd-t on" aria-current="page" aria-haspopup="true">활용 사례</a><span class="navdd-m" role="menu" aria-label="활용 사례 메뉴"><a role="menuitem" href="#examples"><b aria-hidden="true">💡</b>상황별 예시</a><a role="menuitem" href="#school"><b aria-hidden="true">🏫</b>운영 사례</a><a role="menuitem" href="#share"><b aria-hidden="true">💬</b>사례 나눔</a><a role="menuitem" href="#check"><b aria-hidden="true">✅</b>정착 체크</a></span></span>
     </nav>
   </div>
 </header>
@@ -361,6 +359,7 @@ footer p{margin:4px 0}
   <div class="wrap">
     <div class="hero">
       <div>
+        <nav class="crumb" aria-label="현재 위치"><a href="../">🏠 처음</a><span aria-hidden="true">›</span><b>활용 사례</b></nav>
         <span class="eyebrow">✨ PART 3 · 활용 사례</span>
         <h1>학교 메신저 활용,<br><span class="g">사례로 함께 배워요</span></h1>
         <p>공지·대화·쪽지·드라이브를 <strong>언제, 어떻게 나눠 쓰면 좋은지</strong> 상황별 예시로 살펴보고, 선생님들이 직접 나눈 <strong>우리 학교 활용 사례</strong>를 찾아보세요.</p>
@@ -376,6 +375,16 @@ footer p{margin:4px 0}
         <div class="stat"><b id="stCheck">0/10</b><span>내 정착 체크</span></div>
         <p class="note">💡 사례는 구글 시트에 모여 모든 선생님께 실시간으로 공유됩니다.</p>
       </div>
+    </div>
+  </div>
+
+  <!-- 바로가기 -->
+  <div class="wrap">
+    <div class="quick" aria-label="활용 사례 바로가기">
+      <a class="glass qk" href="#examples"><span class="qe" aria-hidden="true">💡</span><b>상황별 예시</b><small>공지·대화·쪽지, 언제 무엇을 쓸까?</small><i aria-hidden="true">열기 →</i></a>
+      <a class="glass qk" href="#school"><span class="qe" aria-hidden="true">🏫</span><b>운영 사례</b><small>먼저 정착한 학교는 이렇게 했어요</small><i aria-hidden="true">열기 →</i></a>
+      <a class="glass qk" href="#share"><span class="qe" aria-hidden="true">💬</span><b>사례 나눔</b><small>선생님들이 올린 사례 보기·올리기</small><i aria-hidden="true">열기 →</i></a>
+      <a class="glass qk" href="#check"><span class="qe" aria-hidden="true">✅</span><b>정착 체크</b><small>우리 학교는 얼마나 익숙해졌을까?</small><i aria-hidden="true">열기 →</i></a>
     </div>
   </div>
 
@@ -929,54 +938,91 @@ function load() {
 
 load();
 </script>
-<!-- 메뉴별 섹션을 모달로 하나씩 보여 주기 -->
+<!-- 메뉴별 섹션을 모달로 하나씩 보여 주기 + 쉬운 길찾기 -->
 <style>
+/* 상단 메뉴: 메인 사이트와 같은 구성 + 활용 사례 부 메뉴 */
+.navdd{position:relative;display:inline-flex}
+.nav nav .navdd-t::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.7;transition:transform .2s}
+.navdd-m{position:absolute;top:100%;right:0;z-index:60;min-width:188px;padding-top:10px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
+.navdd-m::before{content:"";position:absolute;inset:10px 0 0;border-radius:18px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--hairline),0 18px 40px -16px rgba(36,50,74,.35);z-index:-1}
+.nav nav .navdd-m a{display:flex;align-items:center;gap:10px;margin:0 6px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600;flex:none;text-align:left;background:none;box-shadow:none;color:var(--ink)}
+.nav nav .navdd-m a:first-child{margin-top:6px}.nav nav .navdd-m a:last-child{margin-bottom:6px}
+.nav nav .navdd-m a:hover,.nav nav .navdd-m a:focus-visible,.nav nav .navdd-m a.on{background:rgba(59,99,246,.09);color:var(--primary)}
+.navdd-m b{font-weight:400;font-size:15px}
+@media (hover:hover) and (min-width:761px){
+  .navdd:hover .navdd-m,.navdd:focus-within .navdd-m{opacity:1;visibility:visible;transform:none}
+  .navdd:hover .navdd-t::after,.navdd:focus-within .navdd-t::after{transform:rotate(225deg);margin-bottom:-1px}
+}
+@media (max-width:760px){.nav nav .navdd-t::after{display:none}.navdd-m{display:none}}
+/* 현재 위치 */
+.crumb{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;color:var(--muted)}
+.crumb a{color:var(--muted);text-decoration:none;font-weight:600}.crumb a:hover{color:var(--primary)}
+.crumb b{color:var(--ink);font-weight:700}
+/* 바로가기 카드 */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 8px}
+.qk{display:flex;flex-direction:column;gap:4px;padding:20px 20px 18px;border-radius:var(--r-lg);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.qk:hover{transform:translateY(-4px);box-shadow:0 22px 44px -20px rgba(59,99,246,.45)}
+.qk:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.qk .qe{font-size:28px;margin-bottom:6px}
+.qk b{font-size:17px;font-weight:800}
+.qk small{font-size:13.5px;color:var(--muted);line-height:1.5}
+.qk i{font-style:normal;margin-top:10px;font-size:13px;font-weight:750;color:var(--primary)}
+@media (max-width:1024px){.quick{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.quick{gap:10px}.qk{padding:16px}.qk small{display:none}}
+/* 모달 */
 .msec{display:none}
-.msec.open{display:block;position:fixed;inset:5vh 0 auto;margin:0 auto;width:min(1120px,94vw);max-height:90vh;overflow:auto;overscroll-behavior:contain;z-index:70;padding:30px 0 26px;border-radius:28px;background:rgba(248,251,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 1px rgba(255,255,255,.7),0 30px 80px -20px rgba(36,50,74,.45)}
+.msec.open{display:block;position:fixed;inset:5vh 0 auto;margin:0 auto;width:min(1120px,94vw);max-height:90vh;overflow:auto;overscroll-behavior:contain;z-index:70;padding:0 0 26px;border-radius:28px;background:rgba(248,251,255,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 1px rgba(255,255,255,.7),0 30px 80px -20px rgba(36,50,74,.45)}
 .msec-bd{position:fixed;inset:0;z-index:60;background:rgba(36,50,74,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
 .msec-bd.on{opacity:1;pointer-events:auto}
-.msec-x{position:sticky;top:0;float:right;margin:-14px 16px 0 0;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(36,50,74,.12),0 6px 16px -6px rgba(36,50,74,.35);font-size:18px;cursor:pointer;color:#24324a}
+.msec-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 14px 12px 18px;background:rgba(248,251,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hairline)}
+.msec-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.msec-tabs a{flex:none;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:650;color:var(--ink);text-decoration:none;white-space:nowrap}
+.msec-tabs a:hover{color:var(--primary);background:rgba(59,99,246,.07)}
+.msec-tabs a.on{background:var(--primary);color:#fff}
+.msec-tabs a:focus-visible,.msec-x:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.msec-x{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(36,50,74,.12);font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
 .msec-x:hover{background:#eef3ff}
-.msec-x:focus-visible{outline:2px solid #3b63f6;outline-offset:2px}
+.msec.open > .wrap{padding-top:22px}
 body.msec-lock{overflow:hidden}
-header nav a.on{color:#3b63f6}
-@media (max-width:720px){.msec.open{inset:2vh 0 auto;width:96vw;max-height:96vh;border-radius:22px}}
-@media print{.msec{display:block!important;position:static!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;background:none!important}.msec-bd,.msec-x{display:none!important}}
+@media (max-width:720px){.msec.open{inset:2vh 0 auto;width:96vw;max-height:96vh;border-radius:22px}.msec-x span{display:none}.msec-bar{padding:10px}}
+@media print{.msec{display:block!important;position:static!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;background:none!important}.msec-bd,.msec-bar,.quick,.crumb{display:none!important}}
 </style>
 <script>
 (function () {
-  var IDS = ['examples', 'school', 'share', 'check'];
+  var SECS = [['examples', '💡 상황별 예시'], ['school', '🏫 운영 사례'], ['share', '💬 사례 나눔'], ['check', '✅ 정착 체크']];
+  var IDS = SECS.map(function (x) { return x[0]; });
   var bd = document.createElement('div'); bd.className = 'msec-bd'; document.body.appendChild(bd);
   var cur = null, lastFocus = null;
   IDS.forEach(function (id) {
     var s = document.getElementById(id); if (!s) return;
     s.classList.add('msec'); s.setAttribute('role', 'dialog'); s.setAttribute('aria-modal', 'true');
     var h = s.querySelector('h2'); if (h) { h.id = h.id || ('t-' + id); s.setAttribute('aria-labelledby', h.id); }
-    var x = document.createElement('button'); x.type = 'button'; x.className = 'msec-x'; x.setAttribute('aria-label', '닫기'); x.textContent = '✕';
-    x.addEventListener('click', function () { closeSec(); });
-    s.insertBefore(x, s.firstChild);
+    var bar = document.createElement('div'); bar.className = 'msec-bar';
+    var tabs = document.createElement('nav'); tabs.className = 'msec-tabs'; tabs.setAttribute('aria-label', '활용 사례 메뉴');
+    SECS.forEach(function (x) {
+      var a = document.createElement('a'); a.href = '#' + x[0]; a.textContent = x[1];
+      if (x[0] === id) { a.className = 'on'; a.setAttribute('aria-current', 'page'); }
+      tabs.appendChild(a);
+    });
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'msec-x'; c.setAttribute('aria-label', '닫기');
+    c.innerHTML = '✕<span>닫기</span>'; c.addEventListener('click', function () { closeSec(); });
+    bar.appendChild(tabs); bar.appendChild(c); s.insertBefore(bar, s.firstChild);
     s.scrollIntoView = function () { openSec(id); };
   });
-  function markNav(id) {
-    Array.prototype.forEach.call(document.querySelectorAll('header nav a'), function (a) {
-      var on = a.getAttribute('href') === '#' + id; a.classList.toggle('on', on);
-      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    });
-  }
   function openSec(id) {
     var s = document.getElementById(id); if (!s) return;
     if (cur && cur !== s) cur.classList.remove('open');
     if (!cur) lastFocus = document.activeElement;
     cur = s; s.classList.add('open'); s.scrollTop = 0;
-    bd.classList.add('on'); document.body.classList.add('msec-lock'); markNav(id);
+    bd.classList.add('on'); document.body.classList.add('msec-lock');
     if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
-    var x = s.querySelector('.msec-x'); if (x) x.focus({ preventScroll: true });
+    var on = s.querySelector('.msec-tabs a.on'); if (on) { on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); on.focus({ preventScroll: true }); }
     requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); }); /* 숨겨져 있던 알약 탭 위치 다시 맞춤 */
   }
   function closeSec() {
     if (!cur) return;
     cur.classList.remove('open'); cur = null;
-    bd.classList.remove('on'); document.body.classList.remove('msec-lock'); markNav('');
+    bd.classList.remove('on'); document.body.classList.remove('msec-lock');
     history.replaceState(null, '', location.pathname + location.search);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
@@ -984,7 +1030,7 @@ header nav a.on{color:#3b63f6}
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]'); if (!a) return;
     var id = a.getAttribute('href').slice(1);
-    if (IDS.indexOf(id) >= 0) { e.preventDefault(); openSec(id); }
+    if (IDS.indexOf(id) >= 0) { e.preventDefault(); if (document.activeElement && document.activeElement.blur && a.closest('.navdd-m')) document.activeElement.blur(); openSec(id); }
     else if (id === 'top' && cur) { closeSec(); }
   });
   bd.addEventListener('click', closeSec);

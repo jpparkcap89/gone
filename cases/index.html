@@ -346,10 +346,11 @@ footer p{margin:4px 0}
   <div class="wrap nav">
     <a class="brand" href="../" title="G-ONE 쉽게 배우기 첫 화면으로"><span class="mark">G1</span><span>G-ONE 쉽게 배우기<small>Brity 메신저 활용 사례</small></span></a>
     <nav aria-label="주 메뉴">
-      <a href="../">처음이라면</a>
-      <a href="../#library">자료실</a>
-      <a href="../#faq">자주 묻는 질문</a>
-      <span class="navdd"><a href="./" class="navdd-t on" aria-current="page" aria-haspopup="true">활용 사례</a><span class="navdd-m" role="menu" aria-label="활용 사례 메뉴"><a role="menuitem" href="#examples"><b aria-hidden="true">💡</b>상황별 예시</a><a role="menuitem" href="#school"><b aria-hidden="true">🏫</b>운영 사례</a><a role="menuitem" href="#share"><b aria-hidden="true">💬</b>사례 나눔</a><a role="menuitem" href="#check"><b aria-hidden="true">✅</b>정착 체크</a></span></span>
+      <span class="sl-pill" aria-hidden="true"></span>
+      <a href="../" data-nav="start">처음이라면</a>
+      <a href="../#library" data-nav="library">자료실</a>
+      <a href="../#faq" data-nav="faq">자주 묻는 질문</a>
+      <span class="navdd"><a href="./" data-nav="cases" class="navdd-t on" aria-current="page" aria-haspopup="true">활용 사례</a><span class="navdd-m" role="menu" aria-label="활용 사례 메뉴"><a role="menuitem" href="#examples"><b aria-hidden="true">💡</b>상황별 예시</a><a role="menuitem" href="#school"><b aria-hidden="true">🏫</b>운영 사례</a><a role="menuitem" href="#share"><b aria-hidden="true">💬</b>사례 나눔</a><a role="menuitem" href="#check"><b aria-hidden="true">✅</b>정착 체크</a></span></span>
     </nav>
   </div>
 </header>
@@ -954,6 +955,14 @@ load();
   .navdd:hover .navdd-t::after,.navdd:focus-within .navdd-t::after{transform:rotate(225deg);margin-bottom:-1px}
 }
 @media (max-width:760px){.nav nav .navdd-t::after{display:none}.navdd-m{display:none}}
+/* Lucian UX/UI Prompt #039 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#039
+   미끄러지는 알약 탭을 상단 메뉴에 적용 */
+.nav nav{position:relative}
+.nav nav>a,.nav nav>.navdd{position:relative}
+.sl-pill{position:absolute;left:0;top:0;height:var(--h,36px);width:var(--w,80px);border-radius:999px;background:var(--primary);transform:translate(var(--x,4px),var(--y,4px));box-shadow:0 8px 16px -10px var(--ux-shadow-strong);pointer-events:none;opacity:0;transition:transform .5s var(--ux-spring),width .5s var(--ux-spring)}
+.sl .sl-pill{opacity:1}
+.nav nav.sl>a,.nav nav.sl .navdd-t{transition:color .35s var(--ux-ease)}
+.nav nav.sl>a.on,.nav nav.sl .navdd-t.on{background:none;box-shadow:none;color:#fff}
 /* 현재 위치 */
 .crumb{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;color:var(--muted)}
 .crumb a{color:var(--muted);text-decoration:none;font-weight:600}.crumb a:hover{color:var(--primary)}
@@ -975,10 +984,10 @@ load();
 .msec-bd{position:fixed;inset:0;z-index:60;background:rgba(36,50,74,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
 .msec-bd.on{opacity:1;pointer-events:auto}
 .msec-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:12px 14px 12px 18px;background:rgba(248,251,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hairline)}
-.msec-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
-.msec-tabs a{flex:none;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:650;color:var(--ink);text-decoration:none;white-space:nowrap}
+.msec-tabs{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.msec-tabs a{position:relative;transition:color .35s var(--ux-ease);flex:none;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:650;color:var(--ink);text-decoration:none;white-space:nowrap}
 .msec-tabs a:hover{color:var(--primary);background:rgba(59,99,246,.07)}
-.msec-tabs a.on{background:var(--primary);color:#fff}
+.msec-tabs a.on{color:#fff}.msec-tabs a.on:hover{background:none;color:#fff}
 .msec-tabs a:focus-visible,.msec-x:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .msec-x{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(36,50,74,.12);font:inherit;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
 .msec-x:hover{background:#eef3ff}
@@ -988,6 +997,47 @@ body.msec-lock{overflow:hidden}
 @media print{.msec{display:block!important;position:static!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;background:none!important}.msec-bd,.msec-bar,.quick,.crumb{display:none!important}}
 </style>
 <script>
+/* ============ Lucian #039 미끄러지는 알약: 상단 메뉴 ============ */
+/* Lucian UX/UI Prompt #039 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#039 */
+function slidePill(nav, pill, to, animate) {
+  var n = nav.getBoundingClientRect(), r = to.getBoundingClientRect();
+  if (!r.width) return;
+  if (!animate) pill.style.transition = 'none';
+  pill.style.setProperty('--x', (r.left - n.left - nav.clientLeft + nav.scrollLeft) + 'px');
+  pill.style.setProperty('--y', (r.top - n.top - nav.clientTop) + 'px');
+  pill.style.setProperty('--w', r.width + 'px');
+  pill.style.setProperty('--h', r.height + 'px');
+  if (!animate) { void pill.offsetWidth; pill.style.transition = ''; }
+}
+(function () {
+  var KEY = 'gone_nav_from', nav = document.querySelector('.nav nav'), pill = nav.querySelector('.sl-pill');
+  var tabs = Array.prototype.slice.call(nav.querySelectorAll('[data-nav]'));
+  function active() { return tabs.filter(function (a) { return a.classList.contains('on'); })[0]; }
+  function move(animate) {
+    var a = active(); if (!a) return;
+    slidePill(nav, pill, a, animate);
+    if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft += a.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - a.offsetWidth) / 2;
+  }
+  /* 메인과 활용 사례를 오갈 때는 앞 페이지에서 보던 메뉴 자리에서 출발 */
+  var from = null;
+  try { from = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (e) {}
+  var start = from && Date.now() - from.t < 8000 && tabs.filter(function (a) { return a.getAttribute('data-nav') === from.k; })[0];
+  nav.classList.add('sl');
+  if (start && start !== active() && start.offsetWidth) {
+    slidePill(nav, pill, start, false);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { move(true); }); });
+  } else move(false);
+  var last = active();
+  new MutationObserver(function () { var a = active(); if (a !== last) { last = a; move(true); } }).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  if ('ResizeObserver' in window) {
+    var first = true, ro = new ResizeObserver(function () { if (first) { first = false; return; } move(true); });
+    ro.observe(nav); tabs.forEach(function (a) { ro.observe(a); });
+  } else window.addEventListener('resize', function () { move(false); });
+  window.addEventListener('pagehide', function () {
+    var a = active(); if (!a) return;
+    try { sessionStorage.setItem(KEY, JSON.stringify({ k: a.getAttribute('data-nav'), t: Date.now() })); } catch (e) {}
+  });
+})();
 (function () {
   var SECS = [['examples', '💡 상황별 예시'], ['school', '🏫 운영 사례'], ['share', '💬 사례 나눔'], ['check', '✅ 정착 체크']];
   var IDS = SECS.map(function (x) { return x[0]; });
@@ -999,6 +1049,7 @@ body.msec-lock{overflow:hidden}
     var h = s.querySelector('h2'); if (h) { h.id = h.id || ('t-' + id); s.setAttribute('aria-labelledby', h.id); }
     var bar = document.createElement('div'); bar.className = 'msec-bar';
     var tabs = document.createElement('nav'); tabs.className = 'msec-tabs'; tabs.setAttribute('aria-label', '활용 사례 메뉴');
+    tabs.classList.add('sl'); tabs.innerHTML = '<span class="sl-pill" aria-hidden="true"></span>';
     SECS.forEach(function (x) {
       var a = document.createElement('a'); a.href = '#' + x[0]; a.textContent = x[1];
       if (x[0] === id) { a.className = 'on'; a.setAttribute('aria-current', 'page'); }
@@ -1011,12 +1062,17 @@ body.msec-lock{overflow:hidden}
   });
   function openSec(id) {
     var s = document.getElementById(id); if (!s) return;
-    if (cur && cur !== s) cur.classList.remove('open');
+    var prev = cur && cur !== s ? cur.id : null;
+    if (prev) cur.classList.remove('open');
+    s.style.animation = prev ? 'none' : ''; /* 메뉴를 옮길 때는 창은 그대로, 알약만 미끄러지게 */
     if (!cur) lastFocus = document.activeElement;
     cur = s; s.classList.add('open'); s.scrollTop = 0;
     bd.classList.add('on'); document.body.classList.add('msec-lock');
     if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
     var on = s.querySelector('.msec-tabs a.on'); if (on) { on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); on.focus({ preventScroll: true }); }
+    var tb = s.querySelector('.msec-tabs'), pl = tb.querySelector('.sl-pill');
+    if (prev) slidePill(tb, pl, tb.querySelector('a[href="#' + prev + '"]'), false);
+    slidePill(tb, pl, on, !!prev);
     requestAnimationFrame(function () { window.dispatchEvent(new Event('resize')); }); /* 숨겨져 있던 알약 탭 위치 다시 맞춤 */
   }
   function closeSec() {

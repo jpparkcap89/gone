@@ -409,6 +409,15 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:40px 0 60px
   .ux,.ux *,.ux *::before,.ux *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   html{scroll-behavior:auto}
 }
+/* Lucian UX/UI Prompt #039 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#039
+   미끄러지는 알약 탭을 상단 메뉴에 적용 */
+.nav nav{position:relative}
+.nav nav>a,.nav nav>.navdd{position:relative}
+.sl-pill{position:absolute;left:0;top:0;height:var(--h,36px);width:var(--w,80px);border-radius:999px;background:var(--primary);transform:translate(var(--x,4px),var(--y,4px));box-shadow:0 8px 16px -10px var(--ux-shadow-strong);pointer-events:none;opacity:0;transition:transform .5s var(--ux-spring),width .5s var(--ux-spring)}
+.sl .sl-pill{opacity:1}
+.nav nav.sl>a,.nav nav.sl .navdd-t{transition:color .35s var(--ux-ease)}
+.nav nav.sl>a.on,.nav nav.sl .navdd-t.on{background:none;box-shadow:none;color:#fff}
+@media (prefers-reduced-motion:reduce){.sl-pill{transition:none!important}}
 /* 활용 사례 부 메뉴 (마우스 오버) */
 .navdd{position:relative;display:inline-flex}
 .nav nav .navdd-t::after{content:"";display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55;transition:transform .2s}
@@ -432,11 +441,12 @@ footer{text-align:center;color:var(--muted);font-size:13.5px;padding:40px 0 60px
   <div class="wrap nav">
     <a class="brand" href="#top"><span class="mark">G1</span><span><span data-edit="brand.title">G-ONE 쉽게 배우기</span><small data-edit="brand.sub">교사 업무 효율화 지원단</small></span></a>
     <nav aria-label="주 메뉴" role="tablist">
-      <a href="#start" class="on" role="tab" data-tab="start" aria-selected="true" data-edit="nav.start">처음이라면</a>
-      <a href="#library" role="tab" data-tab="library" aria-selected="false" data-edit="nav.library">자료실</a>
-      <a href="#faq" role="tab" data-tab="faq" aria-selected="false" data-edit="nav.faq">자주 묻는 질문</a>
-      <span class="navdd"><a href="cases/" class="navdd-t" aria-haspopup="true" data-edit="nav.cases" data-def="활용 사례">활용 사례</a><span class="navdd-m" role="menu" aria-label="활용 사례 메뉴"><a role="menuitem" href="cases/#examples"><b aria-hidden="true">💡</b>상황별 예시</a><a role="menuitem" href="cases/#school"><b aria-hidden="true">🏫</b>운영 사례</a><a role="menuitem" href="cases/#share"><b aria-hidden="true">💬</b>사례 나눔</a><a role="menuitem" href="cases/#check"><b aria-hidden="true">✅</b>정착 체크</a></span></span>
-      <a href="#admin" role="tab" data-tab="admin" aria-selected="false" class="adm-only">🛠 관리</a>
+      <span class="sl-pill" aria-hidden="true"></span>
+      <a href="#start" class="on" role="tab" data-nav="start" data-tab="start" aria-selected="true" data-edit="nav.start">처음이라면</a>
+      <a href="#library" role="tab" data-nav="library" data-tab="library" aria-selected="false" data-edit="nav.library">자료실</a>
+      <a href="#faq" role="tab" data-nav="faq" data-tab="faq" aria-selected="false" data-edit="nav.faq">자주 묻는 질문</a>
+      <span class="navdd"><a href="cases/" class="navdd-t" data-nav="cases" aria-haspopup="true" data-edit="nav.cases" data-def="활용 사례">활용 사례</a><span class="navdd-m" role="menu" aria-label="활용 사례 메뉴"><a role="menuitem" href="cases/#examples"><b aria-hidden="true">💡</b>상황별 예시</a><a role="menuitem" href="cases/#school"><b aria-hidden="true">🏫</b>운영 사례</a><a role="menuitem" href="cases/#share"><b aria-hidden="true">💬</b>사례 나눔</a><a role="menuitem" href="cases/#check"><b aria-hidden="true">✅</b>정착 체크</a></span></span>
+      <a href="#admin" role="tab" data-nav="admin" data-tab="admin" aria-selected="false" class="adm-only">🛠 관리</a>
     </nav>
     <span class="lamp" id="onAirLamp" aria-live="polite"><i aria-hidden="true"></i><span id="onAirText">STANDBY</span></span>
     <button class="gear" type="button" id="adminLink" aria-label="관리자 로그인" title="관리자"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -1416,6 +1426,48 @@ load().then(function () {
   var pick = (last && byId(last)) || byId('m0') || DATA.filter(function (d) { return bool(d.featured); })[0] || allItems()[0];
   if (pick) openItem(pick.id, { auto: true, noScroll: true });
 });
+
+/* ============ Lucian #039 미끄러지는 알약: 상단 메뉴 ============ */
+/* Lucian UX/UI Prompt #039 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#039 */
+function slidePill(nav, pill, to, animate) {
+  var n = nav.getBoundingClientRect(), r = to.getBoundingClientRect();
+  if (!r.width) return;
+  if (!animate) pill.style.transition = 'none';
+  pill.style.setProperty('--x', (r.left - n.left - nav.clientLeft + nav.scrollLeft) + 'px');
+  pill.style.setProperty('--y', (r.top - n.top - nav.clientTop) + 'px');
+  pill.style.setProperty('--w', r.width + 'px');
+  pill.style.setProperty('--h', r.height + 'px');
+  if (!animate) { void pill.offsetWidth; pill.style.transition = ''; }
+}
+(function () {
+  var KEY = 'gone_nav_from', nav = document.querySelector('.nav nav'), pill = nav.querySelector('.sl-pill');
+  var tabs = Array.prototype.slice.call(nav.querySelectorAll('[data-nav]'));
+  function active() { return tabs.filter(function (a) { return a.classList.contains('on'); })[0]; }
+  function move(animate) {
+    var a = active(); if (!a) return;
+    slidePill(nav, pill, a, animate);
+    if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft += a.getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - a.offsetWidth) / 2;
+  }
+  /* 메인과 활용 사례를 오갈 때는 앞 페이지에서 보던 메뉴 자리에서 출발 */
+  var from = null;
+  try { from = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (e) {}
+  var start = from && Date.now() - from.t < 8000 && tabs.filter(function (a) { return a.getAttribute('data-nav') === from.k; })[0];
+  nav.classList.add('sl');
+  if (start && start !== active() && start.offsetWidth) {
+    slidePill(nav, pill, start, false);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { move(true); }); });
+  } else move(false);
+  var last = active();
+  new MutationObserver(function () { var a = active(); if (a !== last) { last = a; move(true); } }).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  if ('ResizeObserver' in window) {
+    var first = true, ro = new ResizeObserver(function () { if (first) { first = false; return; } move(true); });
+    ro.observe(nav); tabs.forEach(function (a) { ro.observe(a); });
+  } else window.addEventListener('resize', function () { move(false); });
+  window.addEventListener('pagehide', function () {
+    var a = active(); if (!a) return;
+    try { sessionStorage.setItem(KEY, JSON.stringify({ k: a.getAttribute('data-nav'), t: Date.now() })); } catch (e) {}
+  });
+})();
 </script>
 </body>
 </html>
